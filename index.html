@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>ReelRoom — your personal movie shelf</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="ReelRoom home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>reelroom<span class="brand-period">.</span></span>
+        </a>
+        <div class="side-label">YOUR LIBRARY</div>
+        <nav class="navigation" aria-label="Library navigation">
+          <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> All movies <span class="nav-count" id="all-count">0</span></button>
+          <button class="nav-item" data-filter="favorites"><span class="nav-icon">♡</span> Favorites</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <div class="storage-icon">▣</div>
+            <div>
+              <strong>Your own little cinema</strong>
+              <p>Your movies stay on this device.</p>
+            </div>
+          </div>
+          <button class="settings-link" id="settings-open"><span>⚙</span> Settings & API key</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">R</span> reelroom<span class="brand-period">.</span></div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search your collection..." aria-label="Search your collection" />
+            <kbd>⌘ K</kbd>
+          </div>
+          <button class="avatar" id="settings-avatar" aria-label="Open settings">RR</button>
+        </header>
+
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR PERSONAL COLLECTION</p>
+            <h1>Your movie shelf<span class="heading-dot">.</span></h1>
+            <p class="welcome-copy">A home for the films you love, and the ones you haven't watched yet.</p>
+          </div>
+          <button class="primary-button" id="add-open"><span class="plus">+</span> Add a movie</button>
+        </section>
+
+        <section class="featured" id="featured-panel">
+          <div class="featured-copy">
+            <div class="featured-tag"><span class="spark">✦</span> YOUR COLLECTION, YOUR WAY</div>
+            <h2>Every great movie<br />deserves a <em>home.</em></h2>
+            <p>Add films, keep your favorites close, and press play whenever the mood strikes.</p>
+            <button class="featured-button" id="featured-add">Build your collection <span>↗</span></button>
+          </div>
+          <div class="featured-art" aria-hidden="true">
+            <div class="film-orb orb-one"></div>
+            <div class="film-orb orb-two"></div>
+            <div class="film-orb orb-three"></div>
+            <div class="film-shape shape-back"></div>
+            <div class="film-shape shape-middle"></div>
+            <div class="film-shape shape-front"><span>RR</span></div>
+            <div class="art-caption">THE SHOW<br />STARTS HERE</div>
+          </div>
+        </section>
+
+        <section class="library-section">
+          <div class="section-heading">
+            <div>
+              <h2 id="library-title">Your collection</h2>
+              <span class="section-subtitle" id="movie-count">0 films</span>
+            </div>
+            <label class="sort-control">Sort by
+              <select id="sort-select" aria-label="Sort movies">
+                <option value="recent">Recently added</option>
+                <option value="title">Title A–Z</option>
+                <option value="year">Release year</option>
+              </select>
+            </label>
+          </div>
+          <div class="movie-grid" id="movie-grid"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-reel">✳</div>
+            <h3 id="empty-title">Your next movie night starts here</h3>
+            <p id="empty-copy">Add a movie to build a collection that feels like yours.</p>
+            <button class="primary-button" id="empty-add"><span class="plus">+</span> Add your first movie</button>
+          </div>
+        </section>
+        <footer class="footer-note"><span class="footer-dot"></span> Your library is saved privately on this device</footer>
+      </main>
+    </div>
+
+    <dialog class="modal" id="add-dialog">
+      <form class="modal-card" id="movie-form">
+        <button type="button" class="modal-close" data-close="add-dialog" aria-label="Close">×</button>
+        <div class="modal-kicker">GROW YOUR COLLECTION</div>
+        <h2>Add a movie<span class="heading-dot">.</span></h2>
+        <p class="modal-description">Save a film to your shelf. Add a video file if you'd like to play it here.</p>
+        <label class="field-label" for="movie-title-input">Movie title <span>*</span></label>
+        <input class="text-field" id="movie-title-input" name="title" placeholder="e.g. The Grand Budapest Hotel" required maxlength="120" />
+        <div class="form-row">
+          <div class="field-column">
+            <label class="field-label" for="movie-year-input">Release year <span class="optional">(optional)</span></label>
+            <input class="text-field" id="movie-year-input" name="year" type="number" placeholder="2014" min="1888" max="2100" />
+          </div>
+          <div class="field-column">
+            <label class="field-label" for="movie-file-input">Movie file <span class="optional">(optional)</span></label>
+            <label class="file-picker" for="movie-file-input"><span>＋</span><span id="file-name">Choose a video</span></label>
+            <input id="movie-file-input" name="file" type="file" accept="video/*" hidden />
+          </div>
+        </div>
+        <p class="form-hint">Video files stay in this browser on this device. Add only movies you have the right to store and play.</p>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="primary-button modal-submit" type="submit">Add to my shelf <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="modal detail-modal" id="detail-dialog">
+      <article class="detail-card">
+        <button type="button" class="modal-close" data-close="detail-dialog" aria-label="Close">×</button>
+        <div class="detail-content" id="detail-content"></div>
+      </article>
+    </dialog>
+
+    <dialog class="modal" id="settings-dialog">
+      <form class="modal-card" id="settings-form">
+        <button type="button" class="modal-close" data-close="settings-dialog" aria-label="Close">×</button>
+        <div class="modal-kicker">MAKE IT YOURS</div>
+        <h2>Collection settings<span class="heading-dot">.</span></h2>
+        <p class="modal-description">Add an OMDb API key to look up movie summaries and ratings, including Rotten Tomatoes. Your key is saved only in this browser.</p>
+        <label class="field-label" for="api-key-input">OMDb API key <span class="optional">(optional)</span></label>
+        <input class="text-field" id="api-key-input" type="password" placeholder="Enter your OMDb API key" autocomplete="off" />
+        <p class="form-hint">Get a key at <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noreferrer">omdbapi.com</a>. Google Search links are available on every movie detail page.</p>
+        <button class="primary-button modal-submit" type="submit">Save settings <span>↗</span></button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
